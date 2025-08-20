@@ -1,0 +1,92 @@
+﻿@model IEnumerable<Appointment>
+@using DecorVista
+@using DecorVista.Models
+@using DecorVista.Models.Enums
+
+@{
+    ViewData["Title"] = "Manage Appointments";
+}
+
+<h2>Manage Appointments</h2>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="row g-2">
+       
+        <div class="col-auto">
+            <button class="btn btn-secondary" type="submit">Filter</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Client</th>
+            <th>Designer</th>
+            <th>Date</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th style="width:260px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            var i = 1;
+            foreach (var a in Model)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>@(a.Client?.user_name ?? ("ClientId: " + a.ClientId))</td>
+                    <td>@(a.Designer?.user_name ?? ("DesignerId: " + a.DesignerId))</td>
+                    <td>@a.AppointmentDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@a.Message</td>
+                    <td><span class="badge bg-info text-dark">@a.Status</span></td>
+                    <td>
+                        @if (a.Status == AppointmentStatus.Pending)
+                        {
+                            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@a.AppointmentId" />
+                                <input type="hidden" name="status" value="@AppointmentStatus.Approved" />
+                                <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                            </form>
+
+                            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@a.AppointmentId" />
+                                <input type="hidden" name="status" value="@AppointmentStatus.Rejected" />
+                                <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                            </form>
+                        }
+                        else if (a.Status == AppointmentStatus.Approved)
+                        {
+                            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@a.AppointmentId" />
+                                <input type="hidden" name="status" value="@AppointmentStatus.Completed" />
+                                <button type="submit" class="btn btn-primary btn-sm">Mark Completed</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+                i++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">No appointments found.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        $(function(){
+        @if (TempData["success"] != null)
+        {
+            <text>toastr.success('@TempData["success"]');</text>
+        }
+        });
+    </script>
+}

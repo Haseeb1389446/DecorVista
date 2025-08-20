@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Gallery";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<InspirationImage>
+
+<section class="breadcrumb-area style2"
+         style="background-image: url('/images/breadcrumb-bg-2.jpg');">
+    @* <img src="f:\azm\interior-design-website-asp-dot-net-core-mvc\decor\wwwroot\images\breadcrumb-bg-2.jpg" /> *@
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="inner-content-box clearfix">
+                    <div class="title-s2 text-center">
+                        <span>Our Gallery</span>
+                        <h1>More than 2300 Projects</h1>
+                    </div>
+                    <div class="breadcrumb-menu float-left">
+                        <ul class="clearfix">
+                            <li><a href="@Url.Action("index","home")">Home</a></li>
+                            <li><a href="@Url.Action("Gallery","home")">Gallery</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="main-project-area style2">
+    <div class="container">
+        <div class="row filter-layout masonary-layout">
+            @foreach(var item in Model)
+            {
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12 filter-item">
+                    <div class="single-project-style5">
+                        <div class="img-holder">
+                            <div class="inner">
+                                <img src="~/Adminassests/GalleryImages/@item.ImageUrl" alt="@item.Title" style="width:100%; height: 250px; object-fit: cover;" />
+                                <div class="overlay-box">
+                                    <div class="box">
+                                        <div class="link">
+                                            <!-- Agar detail page hai to yahan link dijiye -->
+                                            <a href="@Url.Action("DetailInspirationImage", "admin", new { id = item.Id })"><span class="icon-out"></span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="title">
+                            <span>@item.RoomType</span>
+                            <h3>@item.Title</h3>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <ul class="post-pagination martop20 text-center">
+                    <li><a href="#"><i class="fa fa-angle-left" aria-hidden="true"></i></a></li>
+                    <li class="active"><a href="#">1</a></li>
+                    <li><a href="#">2</a></li>
+                    <li><a href="#"><i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+

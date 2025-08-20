@@ -1,0 +1,67 @@
+﻿@{
+    ViewData["Title"] = "AddInspirationImage";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+@* <h1>AddInspirationImage</h1>
+
+@{
+    ViewData["Title"] = "Add Inspiration Image";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+} *@
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Add Inspiration Image</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" enctype="multipart/form-data">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Title</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="Title" class="form-control" placeholder="Image Title" required />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Room Type</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="RoomType" class="form-control" placeholder="e.g. Living Room" required />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Theme</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="Theme" class="form-control" placeholder="e.g. Modern, Classic" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Color Scheme</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="ColorScheme" class="form-control" placeholder="e.g. Blue & White" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Upload Image</label>
+                                <div class="col-sm-9">
+                                    <input type="file" name="ImageFile" class="form-control" required />
+                                </div>
+                            </div>
+
+                            <div class="card-footer center">
+                                <input type="submit" value="Add Image" class="btn btn-primary" />
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

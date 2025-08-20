@@ -1,0 +1,82 @@
+﻿@model DecorVista.Models.Portfolio
+
+@{
+    ViewData["Title"] = "AddPortfolio";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Get logged-in designer id from Session
+    var loggedInDesignerId = Context.Session.GetInt32("DesignerId");
+    ViewBag.DesignerId = loggedInDesignerId;
+}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="appointment-box wow slideInRight animated"
+         data-wow-delay="300ms"
+         data-wow-duration="1500ms"
+         style="max-width: 600px; width: 100%;">
+
+        <div class="title-box text-center">
+            <h2>Add Your Portfolio Project</h2>
+            <span>Fill in the details of your project to showcase it in your portfolio.</span>
+        </div>
+
+        <div class="appointment">
+            <form asp-action="AddPortfolio"
+                  asp-controller="Home"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="appointment-form">
+
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="single-box">
+                            <input asp-for="ProjectTitle"
+                                   type="text"
+                                   placeholder="Project Title"
+                                   class="form-control"
+                                   required />
+                            <span asp-validation-for="ProjectTitle" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-xl-12">
+                        <div class="single-box">
+                            <textarea asp-for="Description"
+                                      placeholder="Project Description"
+                                      rows="4"
+                                      class="form-control"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Designer ID -->
+                <input type="hidden" asp-for="DesignerId" value="@ViewBag.DesignerId" />
+
+                <div class="row mt-3">
+                    <div class="col-xl-12">
+                        <div class="single-box">
+                            <input type="file"
+                                   name="projectImageFile"
+                                   accept="image/*"
+                                   class="form-control"
+                                   required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-xl-12 text-center">
+                        <button class="btn-one px-4" type="submit">
+                            Add Portfolio
+                            <span class="flaticon-next"></span>
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

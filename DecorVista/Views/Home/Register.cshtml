@@ -1,0 +1,137 @@
+﻿@{
+    Layout = null;
+}
+@* @model ModelCollectionViewModel; *@
+
+@model DecorVista.Models.User
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home One || Crystalo || Responsive HTML 5 Template</title>
+
+    <!-- responsive meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- For IE -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- master stylesheet -->
+    <link rel="stylesheet" href="~/css/style.css">
+    <!-- Responsive stylesheet -->
+    <link rel="stylesheet" href="~/css/responsive.css">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="~/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="~/images/favicon/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="~/images/favicon/favicon-16x16.png" sizes="16x16">
+
+    <!-- Fixing Internet Explorer-->
+    <!--[if lt IE 9]>
+        <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+        <script src="~/js/html5shiv.js"></script>
+    <![endif]-->
+
+</head>
+<body>
+    <section class="login-register-area">
+        <div class="container">
+            <div class="row">
+
+                <!-- Register Section -->
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                    <div class="form register">
+                        <div class="shop-page-title">
+                            <div class="title">User Register <span>Here</span></div>
+                        </div>
+
+<div class="row">
+    <form asp-controller="Home" asp-action="Register" method="post" enctype="multipart/form-data">
+        <div class="col-md-12">
+            <div class="input-field">
+                <input type="text" asp-for="user_name" placeholder="Your Name *">
+                <div class="icon-holder">
+                    <i class="fa fa-user" aria-hidden="true"></i>
+                </div>
+            </div>
+            <span style="color: red;" asp-validation-for="user_name"></span>
+        </div>
+
+        <div class="col-md-12">
+            <div class="input-field">
+                <input type="email" asp-for="user_email" placeholder="Enter Mail ID *">
+                <div class="icon-holder">
+                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                </div>
+            </div>
+            <span style="color: red;" asp-validation-for="user_email"></span>
+        </div>
+
+        <div class="col-md-12">
+            <div class="input-field">
+                <select asp-for="user_role" asp-items="@(new SelectList(ViewBag.roles, "Id", "Role"))">
+                    <option value="">-- Select Role --</option>
+                </select>
+            </div>
+            <span style="color: red;" asp-validation-for="user_role"></span>
+        </div>
+
+        <div class="col-md-12">
+            <div class="input-field">
+                <input type="password" asp-for="user_password" placeholder="Enter Password">
+                <div class="icon-holder">
+                    <i class="fa fa-unlock-alt" aria-hidden="true"></i>
+                </div>
+            </div>
+            <span style="color: red;" asp-validation-for="user_password"></span>
+        </div>
+
+        <div class="col-md-12">
+            <div class="input-field">
+                <input type="text" asp-for="user_contact" placeholder="Your Contact">
+                <div class="icon-holder">
+                    <i class="fa fa-phone" aria-hidden="true"></i>
+                </div>
+            </div>
+            <span style="color: red;" asp-validation-for="user_contact"></span>
+        </div>
+
+        <div class="col-md-12">
+            <div class="input-field">
+                <input type="file" name="user_image">
+                <div class="icon-holder">
+                    <i class="fa fa-image" aria-hidden="true"></i>
+                </div>
+            </div>
+            <span style="color: red;" asp-validation-for="user_image"></span>
+        </div>
+
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-lg-5 col-md-5 col-sm-12">
+                    <button class="btn-one" type="submit">Register Here</button>
+                </div>
+                <div class="col-lg-7 col-md-7 col-sm-12">
+                    <div class="right">
+                        <h6>
+                            <span>*</span>
+                            <p>For Designer <a href="@Url.Action("DesignerRegister", "Home")"> Registration</a>/ &nbsp;&nbsp;</p>
+                        </h6>
+                        <h6>
+                            <span>*</span>
+                            <p>Already have an account <a href="@Url.Action("Login", "Home")"> Login</a></p>
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</body>
+</html>

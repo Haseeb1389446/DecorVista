@@ -1,0 +1,135 @@
+﻿@{
+    Layout = "_layout";
+}
+@model List<Wishlist>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wish List</title>
+    <style>
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .wishlist-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .wishlist-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .wishlist-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            margin-right: 20px;
+            border-radius: 4px;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .item-price {
+            color: #e53935;
+            font-weight: bold;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: #4285f4;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #e53935;
+            color: white;
+        }
+
+        .empty-wishlist {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4285f4;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="wishlist-container">
+        <h1>MY WISH LIST</h1>
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var product in Model)
+            {
+                <div class="wishlist-item">
+                    <div class="item-details">
+                        <div class="item-name">@product.Product_name</div>
+                        <div class="item-price">$@product.Price</div>
+                    </div>
+
+                    <div class="item-actions">
+                        <a style="color:white;" href="@Url.Action("Addtocart", "home", new { id = product.ProductId })"><button class="btn btn-danger" type="submit"><i class="fa-solid fa-cart-shopping"></i> Add to Cart</button></a>
+
+                        <form asp-controller="Home" asp-action="Removefromwishlist" method="post">
+                            <input type="hidden" name="wishlistId" value="@product.Id" />
+                            <button type="submit" class="btn btn-danger">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-wishlist">
+                <p>Your wish list is currently empty.</p>
+                <p>Start adding items you love!</p>
+            </div>
+        }
+
+        <a href="@Url.Action("Index", "Home")" class="continue-shopping">← Continue Shopping</a>
+    </div>
+
+
+</body>
+</html>

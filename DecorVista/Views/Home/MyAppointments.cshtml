@@ -1,0 +1,24 @@
+﻿@model IEnumerable<dynamic>
+<h2>My Appointments</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Designer</th>
+            <th>Date</th>
+            <th>Message</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DesignerName</td>
+                <td>@item.AppointmentDate</td>
+                <td>@item.Message</td>
+                <td>@item.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

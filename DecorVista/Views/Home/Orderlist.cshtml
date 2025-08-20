@@ -1,0 +1,206 @@
+﻿@{
+    Layout = "_layout";
+}
+@model List<Checkout>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+    <style>
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .orders-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .order-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #E9212E;
+        }
+
+        .order-date {
+            color: #666;
+        }
+
+        .order-status {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .status-processing {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-shipped {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-delivered {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .order-items {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .order-items th {
+                text-align: left;
+                padding: 8px;
+                background-color: #f8f9fa;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .order-items td {
+                padding: 12px 8px;
+                border-bottom: 1px solid #eee;
+            }
+
+        .item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .order-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .order-total {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: #E9212E;
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #E9212E;
+            color: #E9212E;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #E9212E;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="orders-container">
+        <h1>MY ORDERS</h1>
+
+        <!-- Order cards would be dynamically generated here -->
+        <div class="order-card">
+            <div class="order-header">
+                <div>
+                    <span class="order-id">Order #ORD-2025-0811-001</span>
+                    <span class="order-date"> - August 11, 2025</span>
+                </div>
+                <span class="order-status status-delivered">Delivered</span>
+            </div>
+
+            <table class="order-items">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach(var order in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span>@order.product_name</span>
+                                </div>
+                            </td>
+                            <td>@order.Cart_price</td>
+                            <td>@order.product_quantity</td>
+                            <td>@order.Cart_total_price</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="order-summary">
+                <div class="order-total">Total: $129.99</div>
+                <div class="order-actions">
+                    <button class="btn btn-outline">Track Order</button>
+                    <button class="btn btn-danger">Buy Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty orders state (hidden when orders exist) -->
+        <!-- <div class="empty-orders">
+            <p>You haven't placed any orders yet.</p>
+            <p>Start shopping to see your orders here!</p>
+        </div> -->
+
+        <a href="/home" class="continue-shopping">← Continue Shopping</a>
+    </div>
+</body>
+</html>

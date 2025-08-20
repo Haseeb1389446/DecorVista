@@ -1,0 +1,81 @@
+﻿
+@{
+    ViewData["Title"] = "UpdateInspirationImage";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+@* <h1>UpdateInspirationImage</h1> *@
+
+@using DecorVista
+@using DecorVista.Models
+@* @{
+    ViewData["Title"] = "Update Inspiration Image";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+} *@
+
+@model InspirationImage
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-6 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Update Inspiration Image</h4>
+                    </div>
+                    <div class="card-body">
+                        <form enctype="multipart/form-data" method="post">
+                            <input type="hidden" name="Id" value="@Model.Id" />
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Title</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="Title" class="form-control" value="@Model.Title" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Room Type</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="RoomType" class="form-control" value="@Model.RoomType" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Theme</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="Theme" class="form-control" value="@Model.Theme" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Color Scheme</label>
+                                <div class="col-sm-9">
+                                    <input type="text" name="ColorScheme" class="form-control" value="@Model.ColorScheme" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Current Image</label>
+                                <div class="col-sm-9">
+                                    <img src="@Url.Content("~/Adminassests/GalleryImages/" + Model.ImageUrl)" width="100" height="100" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Replace Image</label>
+                                <div class="col-sm-9">
+                                    <input type="file" name="imageFile" class="form-control" />
+                                </div>
+                            </div>
+
+                            <div class="card-footer center">
+                                <input type="submit" value="Update Inspiration Image" class="btn btn-primary" />
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
